@@ -66,7 +66,7 @@ export default function ConsoleMapPage() {
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] flex flex-wrap items-center gap-3 p-4 pr-16 sm:p-5 sm:pr-20">
         <div className="pointer-events-auto flex flex-wrap items-center gap-3">
           <Select value={categoryId} onValueChange={setCategoryId}>
-            <SelectTrigger className="w-48 border-console-border bg-surface shadow-md hover:bg-surface-muted focus:ring-1 focus:ring-primary/40">
+            <SelectTrigger className="w-56 sm:w-64 border-console-border bg-surface shadow-md hover:bg-surface-muted focus:ring-1 focus:ring-primary/40">
               <SelectValue placeholder={t("Category")} />
             </SelectTrigger>
             <SelectContent className="z-[1100]">
@@ -75,9 +75,9 @@ export default function ConsoleMapPage() {
                 const CatIcon = categoryIcon(c);
                 return (
                   <SelectItem key={c.id} value={String(c.id)}>
-                    <span className="flex items-center gap-2">
+                    <span className="flex min-w-0 items-center gap-2">
                       <CatIcon className="size-4 shrink-0" style={{ color: c.colorHex ?? undefined }} />
-                      {c.name}
+                      <span className="truncate">{c.name}</span>
                     </span>
                   </SelectItem>
                 );

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   computeMedian,
   evaluateReportSla,
@@ -130,38 +130,44 @@ describe("dashboardAnalytics Engine", () => {
 
   describe("analyzeMonthlyTrends", () => {
     it("counts real intake and resolved reports per month for the selected year", () => {
-      const reports = [
-        { id: 1, status: "ASSIGNED", createdAt: "2026-10-12T10:00:00Z" },
-        { id: 2, status: "RESOLVED", createdAt: "2026-10-15T10:00:00Z" },
-        { id: 3, status: "CLOSED", createdAt: "2026-11-05T10:00:00Z" },
-        { id: 4, status: "ASSIGNED", createdAt: "2026-11-24T10:00:00Z" },
-        { id: 5, status: "IN_PROGRESS", createdAt: "2026-11-29T10:00:00Z" },
-        { id: 6, status: "CLOSED", createdAt: "2025-03-01T10:00:00Z" },
-      ];
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+      try {
+        const reports = [
+          { id: 1, status: "ASSIGNED", createdAt: "2026-10-12T10:00:00Z" },
+          { id: 2, status: "RESOLVED", createdAt: "2026-10-15T10:00:00Z" },
+          { id: 3, status: "CLOSED", createdAt: "2026-11-05T10:00:00Z" },
+          { id: 4, status: "ASSIGNED", createdAt: "2026-11-24T10:00:00Z" },
+          { id: 5, status: "IN_PROGRESS", createdAt: "2026-11-29T10:00:00Z" },
+          { id: 6, status: "CLOSED", createdAt: "2025-03-01T10:00:00Z" },
+        ];
 
-      const trends2026 = analyzeMonthlyTrends(reports, {}, 2026);
-      const jan = trends2026.series.find((m) => m.month === "Jan");
-      const sep = trends2026.series.find((m) => m.month === "Sep");
-      const oct = trends2026.series.find((m) => m.month === "Oct");
-      const nov = trends2026.series.find((m) => m.month === "Nov");
+        const trends2026 = analyzeMonthlyTrends(reports, {}, 2026);
+        const jan = trends2026.series.find((m) => m.month === "Jan");
+        const sep = trends2026.series.find((m) => m.month === "Sep");
+        const oct = trends2026.series.find((m) => m.month === "Oct");
+        const nov = trends2026.series.find((m) => m.month === "Nov");
 
-      expect(jan.total).toBe(15);
-      expect(jan.resolved).toBe(13);
-      expect(sep.total).toBe(27);
-      expect(sep.resolved).toBe(24);
-      expect(oct.total).toBe(2);
-      expect(oct.resolved).toBe(1);
-      expect(nov.total).toBe(3);
-      expect(nov.resolved).toBe(1);
-      expect(trends2026.totalIntake).toBe(226);
-      expect(trends2026.totalResolved).toBe(195);
-      expect(trends2026.availableYears).toEqual([2026, 2025]);
-      expect(trends2026.growthRate).toBe("+50%");
+        expect(jan.total).toBe(15);
+        expect(jan.resolved).toBe(13);
+        expect(sep.total).toBe(27);
+        expect(sep.resolved).toBe(24);
+        expect(oct.total).toBe(2);
+        expect(oct.resolved).toBe(1);
+        expect(nov.total).toBe(3);
+        expect(nov.resolved).toBe(1);
+        expect(trends2026.totalIntake).toBe(226);
+        expect(trends2026.totalResolved).toBe(195);
+        expect(trends2026.availableYears).toEqual([2026, 2025]);
+        expect(trends2026.growthRate).toBe("+50%");
 
-      const trends2025 = analyzeMonthlyTrends(reports, {}, 2025);
-      const mar2025 = trends2025.series.find((m) => m.month === "Mar");
-      expect(mar2025.total).toBe(1);
-      expect(mar2025.resolved).toBe(1);
+        const trends2025 = analyzeMonthlyTrends(reports, {}, 2025);
+        const mar2025 = trends2025.series.find((m) => m.month === "Mar");
+        expect(mar2025.total).toBe(1);
+        expect(mar2025.resolved).toBe(1);
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 });

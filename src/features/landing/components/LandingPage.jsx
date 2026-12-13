@@ -21,6 +21,7 @@ import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { useAuth } from "@/app/providers/AuthProvider";
 import { useLanguage } from "@/app/providers/LanguageProvider";
 import { ROLE_HOME_PATH } from "@/lib/rbac";
+import { cn } from "@/lib/utils";
 
 const STEPS = [
   {
@@ -83,7 +84,7 @@ const CATEGORIES = [
 ];
 
 export default function LandingPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { isAuthenticated, isInitializing, role } = useAuth();
 
   // A signed-in user has no use for the marketing page — send them to their shell.
@@ -144,7 +145,12 @@ export default function LandingPage() {
               {t("An intelligent civic response and issue management system")}
             </span>
 
-            <h1 className="mt-6 font-display text-[34px] font-bold leading-[1.15] tracking-tight text-foreground sm:text-[52px]">
+            <h1
+              className={cn(
+                "mt-6 font-display text-[34px] font-bold tracking-tight text-foreground sm:text-[52px]",
+                language === "my" ? "leading-[1.4]" : "leading-[1.15]"
+              )}
+            >
               {t("Report urban issues. Track municipal action.")}
             </h1>
 
