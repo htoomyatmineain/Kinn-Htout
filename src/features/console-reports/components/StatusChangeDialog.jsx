@@ -115,7 +115,7 @@ export default function StatusChangeDialog({ open, onOpenChange, report, onChang
                   className="text-sm"
                 />
                 <span className="text-xs text-ink-muted">
-                  {t("Required to move a report to Resolved (ui-rules.md).")}
+                  {t("Required to move a report to Resolved.")}
                 </span>
               </div>
             )}

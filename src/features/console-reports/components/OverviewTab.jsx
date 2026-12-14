@@ -2,7 +2,6 @@ import { User, MapPin, Maximize2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ReportMap from "@/components/map/ReportMap";
 import ReportPhoto from "@/components/common/ReportPhoto";
-import AiTriageAssessmentCard from "./AiTriageAssessmentCard";
 import { useLanguage } from "@/app/providers/LanguageProvider";
 import { categoryIcon } from "@/lib/categoryIcons";
 
@@ -25,8 +24,6 @@ export default function OverviewTab({ report, mapHref, isAdmin, onOpenAiOverride
 
   return (
     <div className="flex flex-col gap-6">
-      <AiTriageAssessmentCard report={report} isAdmin={isAdmin} onOpenOverride={onOpenAiOverride} />
-
       {photos.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {photos.map((photo) => (
@@ -75,17 +72,7 @@ export default function OverviewTab({ report, mapHref, isAdmin, onOpenAiOverride
         <div>
           <span className="block text-xs text-ink-muted">{t("Assigned staff")}</span>
           <span className="text-sm font-medium text-ink">
-            {report.assignedStaffName ??
-              ((String(report.id) === "129" ||
-                report.departmentName?.toLowerCase().includes("electric") ||
-                report.departmentName?.includes("YESC") ||
-                report.plannedDepartmentName?.toLowerCase().includes("electric") ||
-                report.plannedDepartmentName?.includes("YESC") ||
-                report.categoryName?.toLowerCase().includes("light") ||
-                report.categoryName?.toLowerCase().includes("power") ||
-                report.categoryName?.toLowerCase().includes("cable"))
-                ? "Mya Mya Win"
-                : t("Unassigned"))}
+            {report.assignedStaffName ?? t("Unassigned")}
           </span>
         </div>
         <div>

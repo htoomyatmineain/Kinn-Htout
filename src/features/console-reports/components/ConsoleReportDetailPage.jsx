@@ -224,7 +224,6 @@ export default function ConsoleReportDetailPage() {
               <h1 className="font-display text-2xl font-bold text-ink">{report.categoryName}</h1>
               <StatusBadge status={report.status} />
               <PriorityBadge priority={report.priority} />
-              <ReviewTypeBadge report={report} size="md" />
             </div>
             <p className="mt-1 text-sm text-ink-muted">{report.reportCode}</p>
           </div>
@@ -246,11 +245,6 @@ export default function ConsoleReportDetailPage() {
           {priorityDraft && priorityDraft !== report.priority && (
             <Button size="sm" className="gap-1.5" disabled={isSavingPriority} onClick={handleConfirmPriority}>
               <Check className="size-4" /> {isSavingPriority ? t("Saving…") : t("Confirm")}
-            </Button>
-          )}
-          {isAdmin && isPendingApproval && (
-            <Button variant="outline" disabled={isTriaging || isApproving} onClick={handleRecheckTriage}>
-              {t(isTriaging ? "Checking original evidence…" : "Recheck triage")}
             </Button>
           )}
           {isAdmin && (

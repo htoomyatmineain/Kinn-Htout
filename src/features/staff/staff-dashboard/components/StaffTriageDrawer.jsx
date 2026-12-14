@@ -185,7 +185,6 @@ export default function StaffTriageDrawer({
 
           <div className="flex items-center gap-1.5 shrink-0">
             <PriorityBadge priority={report.priority} />
-            <ReviewTypeBadge report={report} size="sm" />
           </div>
         </div>
       </div>

@@ -59,7 +59,6 @@ export default function StaffReportInspector({ report, onClose, onCenterOnMap })
           </span>
           <StatusBadge status={report.status} />
           <PriorityBadge priority={report.priority} />
-          <ReviewTypeBadge report={report} size="sm" />
         </div>
 
         <div className="flex items-center gap-1">

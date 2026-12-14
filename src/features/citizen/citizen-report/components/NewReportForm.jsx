@@ -368,7 +368,7 @@ export default function NewReportForm({ onSubmitted }) {
           <Sparkles className="mt-0.5 size-3.5 shrink-0 text-brand" />
           <span className="text-[11px] leading-relaxed">
             {t(
-              "Tip: Sharp, clear photos enable Kinn Htout's AI engine to auto-approve and dispatch repair crews instantly."
+              "Tip: Sharp, clear photos help administrators review your report and dispatch repair crews faster."
             )}
           </span>
         </div>

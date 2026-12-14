@@ -171,7 +171,6 @@ export default function ConsoleReportsPage() {
                   <TableHead>{t("Code")}</TableHead>
                   <TableHead>{t("Title")}</TableHead>
                   <TableHead>{t("Category")}</TableHead>
-                  <TableHead>{t("Review")}</TableHead>
                   {isAdmin && <TableHead>{t("Department")}</TableHead>}
                   <TableHead>{t("Priority")}</TableHead>
                   <TableHead>{t("Status")}</TableHead>
@@ -188,9 +187,6 @@ export default function ConsoleReportsPage() {
                     <TableCell className="font-mono text-xs text-ink-muted">{report.reportCode}</TableCell>
                     <TableCell className="font-medium text-ink tracking-tight">{report.title}</TableCell>
                     <TableCell className="text-xs text-ink-muted">{report.categoryName}</TableCell>
-                    <TableCell>
-                      <ReviewTypeBadge report={report} />
-                    </TableCell>
                     {isAdmin && (
                       <TableCell className="text-xs text-ink-muted">
                         {report.departmentName ? t(report.departmentName) : "—"}
